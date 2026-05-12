@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><style>#watch-discussion, #watch7-discussion, ytd-comments { display: none; }</style><style>ytd-live-chat-frame#chat { display: none; }</style><style> #comments { display: none !important; }</style><style>.EjQTId, .YzCcne { display: none !important; }</style><style>#ca_main, .copans_container { display: none !important; }</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Style Guide — Tom Rynn Scriptorium</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --parchment: #f4f1ea;
+      --vellum: #faf8f3;
+      --ink: #2c241b;
+      --crimson: #8b0000;
+      --ink-blue: #1a3c5a;
+      --gold: #c9a227;
+      --forest: #2d5a27;
+      --ochre: #d4a574;
+      --parchment-border: #d4c5a9;
+      --shadow: rgba(44, 36, 27, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'EB Garamond', 'Crimson Text', Georgia, serif;
+      font-size: 18px;
+      line-height: 1.8;
+      color: var(--ink);
+      background-color: var(--parchment);
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'UnifrakturMaguntia', cursive;
+      color: var(--crimson);
+      font-weight: normal;
+      line-height: 1.2;
+      margin-top: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    h1 { font-size: 2.5em; }
+    h2 { font-size: 1.8em; }
+    h3 { font-size: 1.4em; }
+
+    p { margin-bottom: 1.6em; text-align: justify; hyphens: auto; }
+
+    .drop-cap-crimson::first-letter,
+    .drop-cap-ink-blue::first-letter,
+    .drop-cap-gold::first-letter,
+    .drop-cap-forest::first-letter,
+    .drop-cap-ochre::first-letter {
+      font-family: 'UnifrakturMaguntia', cursive;
+      float: left;
+      font-size: 3.5em;
+      line-height: 0.8;
+      padding-right: 0.1em;
+      padding-top: 0.1em;
+      text-shadow: 1px 1px 0 rgba(0,0,0,0.1);
+    }
+
+    .drop-cap-crimson::first-letter { color: var(--crimson); }
+    .drop-cap-ink-blue::first-letter { color: var(--ink-blue); }
+    .drop-cap-gold::first-letter { color: var(--gold); }
+    .drop-cap-forest::first-letter { color: var(--forest); }
+    .drop-cap-ochre::first-letter { color: var(--ochre); }
+
+    a {
+      color: var(--ink-blue);
+      text-decoration: underline;
+      text-decoration-style: dotted;
+      text-underline-offset: 0.2em;
+      transition: all 0.2s ease;
+    }
+
+    a:hover { color: var(--gold); text-decoration-style: solid; }
+
+    nav {
+      border-bottom: 1px solid var(--parchment-border);
+      padding-bottom: 1rem;
+      margin-bottom: 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .nav-brand {
+      font-family: 'UnifrakturMaguntia', cursive;
+      font-size: 1.6em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--ink);
+      text-decoration: none;
+      font-variant: small-caps;
+      letter-spacing: 0.05em;
+      font-size: 0.95em;
+    }
+
+    hr, .ornament {
+      border: none;
+      height: 2rem;
+      margin: 2.5rem 0;
+      position: relative;
+      text-align: center;
+      overflow: visible;
+    }
+
+    .ornament::before {
+      content: "❧";
+      font-size: 1.2em;
+      color: var(--parchment-border);
+    }
+
+    .ornament-computing::before { content: "⚕"; color: var(--ink-blue); }
+    .ornament-occult::before { content: "☙"; color: var(--crimson); }
+    .ornament-politics::before { content: "⚖"; color: var(--forest); }
+    .ornament-film::before { content: "✦"; color: var(--gold); }
+    .ornament-cooking::before { content: "❦"; color: var(--ochre); }
+
+    .tag {
+      display: inline-block;
+      padding: 0.15em 0.6em;
+      font-size: 0.85em;
+      font-variant: small-caps;
+      letter-spacing: 0.03em;
+      background: var(--vellum);
+      border: 1px solid var(--parchment-border);
+      color: var(--ink);
+      text-decoration: none;
+      margin-right: 0.5em;
+      margin-bottom: 0.5em;
+      transition: all 0.2s ease;
+    }
+
+    .tag:hover {
+      background: var(--ink);
+      color: var(--parchment);
+      border-color: var(--ink);
+    }
+
+    .tag-crimson { color: var(--crimson); border-color: var(--crimson); }
+    .tag-ink-blue { color: var(--ink-blue); border-color: var(--ink-blue); }
+    .tag-gold { color: #9a7b1a; border-color: var(--gold); }
+    .tag-forest { color: var(--forest); border-color: var(--forest); }
+    .tag-ochre { color: #b08050; border-color: var(--ochre); }
+
+    .tag-crimson:hover { background: var(--crimson); color: var(--parchment); }
+    .tag-ink-blue:hover { background: var(--ink-blue); color: var(--parchment); }
+    .tag-gold:hover { background: var(--gold); color: var(--ink); }
+    .tag-forest:hover { background: var(--forest); color: var(--parchment); }
+    .tag-ochre:hover { background: var(--ochre); color: var(--ink); }
+
+    pre, code {
+      font-family: 'Courier Prime', 'Courier New', Courier, monospace;
+      font-size: 0.9em;
+    }
+
+    pre {
+      background: #eae5d9;
+      padding: 1.2em;
+      overflow-x: auto;
+      border-left: 3px solid var(--ink-blue);
+      margin-bottom: 1.6em;
+      line-height: 1.5;
+    }
+
+    code {
+      background: #eae5d9;
+      padding: 0.1em 0.3em;
+    }
+
+    blockquote {
+      border-left: 3px solid var(--crimson);
+      padding-left: 1.2em;
+      margin-left: 0;
+      margin-bottom: 1.6em;
+      font-style: italic;
+      color: var(--ink);
+    }
+
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .swatch {
+      border: 1px solid var(--parchment-border);
+      padding: 1rem;
+      text-align: center;
+      font-size: 0.85em;
+    }
+
+    .swatch-color {
+      height: 60px;
+      margin-bottom: 0.5rem;
+      border: 1px solid var(--parchment-border);
+    }
+
+    .component-box {
+      border: 1px solid var(--parchment-border);
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+      background: var(--vellum);
+    }
+
+    .component-label {
+      font-size: 0.75em;
+      font-variant: small-caps;
+      letter-spacing: 0.1em;
+      color: var(--ink);
+      opacity: 0.6;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--parchment-border);
+      padding-bottom: 0.5rem;
+    }
+
+    .has-marginalia { position: relative; }
+
+    .marginalia {
+      display: block;
+      font-size: 0.85em;
+      line-height: 1.5;
+      color: var(--ink);
+      opacity: 0.7;
+      margin-top: 0.5rem;
+      padding-top: 0.5rem;
+      border-top: 1px solid var(--parchment-border);
+    }
+
+    @media (min-width: 1100px) {
+      .marginalia {
+        position: absolute;
+        right: -240px;
+        top: 0;
+        width: 200px;
+        margin-top: 0;
+        font-size: 0.8em;
+      }
+    }
+
+    footer {
+      margin-top: 5rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--parchment-border);
+      font-size: 0.85em;
+      text-align: center;
+      opacity: 0.8;
+    }
+
+    @media (max-width: 600px) {
+      body { font-size: 16px; padding: 1rem 1rem 3rem; }
+      h1 { font-size: 2em; }
+      h2 { font-size: 1.5em; }
+      nav { flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="index.html" class="nav-brand">Tom Rynn</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Garden</a></li>
+      <li><a href="index.html#/colophon">Colophon</a></li>
+    </ul>
+  </nav>
+
+  <h1>Style Guide &amp; Component Library</h1>
+  <p class="drop-cap-ink-blue">This page documents the design tokens, components, and conventions used in the Scriptorium. Every element is derived from the brief: a medieval digital garden, half laboratory notebook, half illuminated codex, entirely obsessed with the hidden patterns connecting code, cells, cults, and cuisine.</p>
+
+  <h2>1. Colour Palette</h2>
+  <div class="component-label">CSS Variables / Design Tokens</div>
+  <div class="swatch-grid">
+    <div class="swatch">
+      <div class="swatch-color" style="background: #f4f1ea;"></div>
+      <strong>--parchment</strong><br>#f4f1ea<br>Primary background
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background: #faf8f3;"></div>
+      <strong>--vellum</strong><br>#faf8f3<br>Cards, code blocks
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background: #2c241b;"></div>
+      <strong>--ink</strong><br>#2c241b<br>Body text
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background: #8b0000;"></div>
+      <strong>--crimson</strong><br>#8b0000<br>Occult / theology
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background: #1a3c5a;"></div>
+      <strong>--ink-blue</strong><br>#1a3c5a<br>Computing / biology
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background: #c9a227;"></div>
+      <strong>--gold</strong><br>#c9a227<br>Film / media
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background: #2d5a27;"></div>
+      <strong>--forest</strong><br>#2d5a27<br>Politics / current affairs
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background: #d4a574;"></div>
+      <strong>--ochre</strong><br>#d4a574<br>Cooking / food writing
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background: #d4c5a9;"></div>
+      <strong>--parchment-border</strong><br>#d4c5a9<br>Borders, rules
+    </div>
+  </div>
+
+  <h2>2. Typography</h2>
+  <div class="component-label">Font Stack</div>
+  <div class="component-box">
+    <p style="margin-bottom: 0.5em;"><strong>Body:</strong> EB Garamond, Crimson Text, Georgia, serif</p>
+    <p style="margin-bottom: 0.5em;"><strong>Display / Headings:</strong> UnifrakturMaguntia, Pirata One, cursive</p>
+    <p style="margin-bottom: 0;"><strong>Monospace:</strong> Courier Prime, Courier New, monospace</p>
+  </div>
+
+  <div class="component-label">Heading Scale</div>
+  <div class="component-box">
+    <h1 style="margin-top: 0;">Heading One (2.5em)</h1>
+    <h2>Heading Two (1.8em)</h2>
+    <h3>Heading Three (1.4em)</h3>
+  </div>
+
+  <div class="component-label">Body Specimen</div>
+  <div class="component-box">
+    <p style="margin-top: 0;">The quick brown fox jumps over the lazy dog. This is body text at 18px with a line height of 1.8, set in EB Garamond. The colour is warm ink (#2c241b) on parchment (#f4f1ea). Paragraphs are justified with automatic hyphenation. No indent; margin-bottom separates blocks.</p>
+    <p style="margin-bottom: 0;"><em>Italic text</em> and <strong>bold text</strong> are supported naturally by the font. EB Garamond has a true italic with calligraphic terminals.</p>
+  </div>
+
+  <h2>3. Drop Caps</h2>
+  <p class="drop-cap-crimson" style="margin-bottom: 0;"><strong>Crimson drop cap.</strong> Used for occult history and theology content. The initial is floated left at 3.5em, set in UnifrakturMaguntia, with a subtle text shadow. This paragraph opens a section on grimoires, demons, or cathedral plans.</p>
+  <div class="ornament ornament-occult"></div>
+
+  <p class="drop-cap-ink-blue" style="margin-bottom: 0;"><strong>Ink-blue drop cap.</strong> Used for computing and biology content. The Laboratory territory — astrolabes, cellular diagrams, geometric knots, and Python scripts. The colour is #1a3c5a, deep as a northern sea.</p>
+  <div class="ornament ornament-computing"></div>
+
+  <p class="drop-cap-gold" style="margin-bottom: 0;"><strong>Gold drop cap.</strong> Used for film, television, and media studies content. The Lantern territory — camera obscura diagrams, theater masks, narrative panels. The colour is #c9a227, like aged gold leaf.</p>
+  <div class="ornament ornament-film"></div>
+
+  <p class="drop-cap-forest" style="margin-bottom: 0;"><strong>Forest drop cap.</strong> Used for politics and current affairs content. The Council Chamber territory — maps, seals, parliament woodcuts, city views. The colour is #2d5a27, the green of old money and older trees.</p>
+  <div class="ornament ornament-politics"></div>
+
+  <p class="drop-cap-ochre" style="margin-bottom: 0;"><strong>Ochre drop cap.</strong> Used for cooking, food writing, and Bourdain-adjacent content. The Kitchen territory — herbals, spice maps, market scenes, fish. The colour is #d4a574, like turmeric stained into a wooden board.</p>
+  <div class="ornament ornament-cooking"></div>
+
+  <h2>4. Ornamental Rules</h2>
+  <p>Used in place of standard <code>&lt;hr&gt;</code> elements. Each territory has its own symbol. The default is a printer's ornament (❧).</p>
+
+  <div class="component-label">Default Ornament</div>
+  <div class="ornament"></div>
+
+  <div class="component-label">Computing / Biology — ⚕</div>
+  <div class="ornament ornament-computing"></div>
+
+  <div class="component-label">Occult / Theology — ☙</div>
+  <div class="ornament ornament-occult"></div>
+
+  <div class="component-label">Politics / Current Affairs — ⚖</div>
+  <div class="ornament ornament-politics"></div>
+
+  <div class="component-label">Film / Media — ✦</div>
+  <div class="ornament ornament-film"></div>
+
+  <div class="component-label">Cooking / Food — ❦</div>
+  <div class="ornament ornament-cooking"></div>
+
+  <h2>5. Tag Pills</h2>
+  <p>Small pills in topic colours with parchment background. No border-radius (or 2px max). Hover inverts the colours. Used to mark territory on notebook entries and essays.</p>
+
+  <div class="component-box">
+    <span class="tag tag-crimson">occult</span>
+    <span class="tag tag-crimson">theology</span>
+    <span class="tag tag-ink-blue">computing</span>
+    <span class="tag tag-ink-blue">biology</span>
+    <span class="tag tag-gold">film</span>
+    <span class="tag tag-gold">tv</span>
+    <span class="tag tag-forest">politics</span>
+    <span class="tag tag-forest">uk</span>
+    <span class="tag tag-ochre">cooking</span>
+    <span class="tag tag-ochre">bourdain</span>
+    <span class="tag tag-ochre">vietnamese</span>
+  </div>
+
+  <h2>6. Blockquote</h2>
+  <div class="component-box">
+    <blockquote style="margin-bottom: 0;">
+      "The map is not the territory, but a map that covers the entire territory is no longer a map — it is the territory itself, and thus useless for navigation."
+    </blockquote>
+  </div>
+
+  <h2>7. Code Block</h2>
+  <div class="component-box">
+    <p style="margin-top: 0;">Inline code: <code>font-display: swap</code></p>
+    <pre style="margin-bottom: 0;"><code>def illuminate_manuscript(text):
+    """
+    Apply drop caps and marginalia to plain text.
+    Returns: illuminated HTML string.
+    """
+    if not text:
+        return ""
+
+    # The scribe's art is patience
+    initial = text[0]
+    body = text[1:]
+
+    return f'&lt;span class="drop-cap"&gt;{initial}&lt;/span&gt;{body}'</code></pre>
+  </div>
+
+  <h2>8. Marginalia</h2>
+  <p>On viewports wider than 1100px, footnotes appear as marginalia in the right margin. On narrower screens, they appear as standard block notes below the referenced paragraph.</p>
+
+  <div class="component-box has-marginalia">
+    <p style="margin-top: 0;">The Nuremberg Chronicle (1493) contains woodcuts of cities that the artists had never seen. Nuremberg itself is rendered with affectionate detail; Constantinople is a generic walled city with some domes.<sup>1</sup></p>
+    <aside class="marginalia">1. Hartmann Schedel, <em>Liber Chronicarum</em>, Nuremberg, 1493. Illustrations by Michael Wolgemut and Wilhelm Pleydenwurff.</aside>
+  </div>
+
+  <h2>9. Links</h2>
+  <div class="component-box">
+    <p style="margin-top: 0;">Standard link: <a href="#">This is a link to somewhere</a></p>
+    <p style="margin-bottom: 0;">Visited links retain the dotted underline. Hover shifts colour to gold and solidifies the underline. Transition: 0.2s ease.</p>
+  </div>
+
+  <h2>10. Images &amp; Figures</h2>
+  <div class="component-box">
+    <figure style="margin: 0;">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Nuremberg_chronicles_f_72r_1.png/800px-Nuremberg_chronicles_f_72r_1.png" alt="Milan, Nuremberg Chronicle, 1493" loading="lazy" style="margin: 0 auto 0.5rem;">
+      <figcaption>Milan, from the <em>Nuremberg Chronicle</em> (1493). Public domain via Wikimedia Commons.</figcaption>
+    </figure>
+  </div>
+  <p>All images have <code>filter: sepia(15%) contrast(95%)</code> applied to harmonise modern digital reproductions with the parchment palette. Images are lazy-loaded. No photography — only medieval woodcuts, manuscript illuminations, and early modern engravings.</p>
+
+  <h2>11. Navigation</h2>
+  <div class="component-label">Minimal Nav Component</div>
+  <div class="component-box" style="padding: 0; border: none; background: transparent;">
+    <nav style="margin-bottom: 0;">
+      <a href="#" class="nav-brand">Tom Rynn</a>
+      <ul class="nav-links">
+        <li><a href="#">Notebook</a></li>
+        <li><a href="#">Now</a></li>
+        <li><a href="#">Colophon</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <h2>12. Content Templates</h2>
+
+  <h3>Notebook Entry</h3>
+  <div class="component-box">
+    <div class="entry-meta">12 May 2026 — <span class="tag tag-ink-blue">computing</span> <span class="tag tag-forest">politics</span></div>
+    <p class="drop-cap-ink-blue" style="margin-bottom: 0;">Reading about the history of British intelligence services while debugging a Python script. The parallel structures of compartmentalisation are remarkable.</p>
+  </div>
+
+  <h3>Essay Header</h3>
+  <div class="component-box">
+    <h2 style="margin-top: 0;">Essay Title in Blackletter</h2>
+    <div class="entry-meta">28 April 2026 — <span class="tag tag-crimson">occult</span> <span class="tag tag-gold">film</span></div>
+    <p style="margin-bottom: 0;">Opening paragraph with drop cap, followed by sustained argument. Images may be inserted as figures with captions. Marginalia appear at wider viewports.</p>
+  </div>
+
+  <h3>Now Page Section</h3>
+  <div class="component-box">
+    <h3 style="margin-top: 0;">Studying</h3>
+    <p style="margin-bottom: 0;">Currently revising cell signalling and immunology. The complement cascade is either elegant warfare or a very small civil war.</p>
+  </div>
+
+  <h2>13. Accessibility Notes</h2>
+  <ul>
+    <li>Drop caps use CSS <code>::first-letter</code> and remain part of the word for screen readers.</li>
+    <li>All topic colours maintain sufficient contrast against parchment backgrounds for large text (headings, drop caps).</li>
+    <li>Gold and ochre tags use darker text (#9a7b1a and #b08050) to maintain contrast on light backgrounds.</li>
+    <li>Images include descriptive <code>alt</code> text and <code>loading="lazy"</code>.</li>
+    <li>Navigation uses <code>role="navigation"</code> and <code>aria-label</code>.</li>
+    <li>No animations except subtle fade-in on page transitions and smooth scroll.</li>
+  </ul>
+
+  <h2>14. Markdown Conventions (for Astro migration)</h2>
+  <div class="component-box">
+    <pre style="margin-bottom: 0;"><code>---
+title: "Essay Title"
+date: 2026-04-28
+tags: [occult, film, theology]
+territory: grimoire
+drop_cap: crimson
+---
+
+Opening paragraph with automatic drop cap...
+
+&lt;!-- marginalia --&gt;
+Footnote text here. Appears as margin note at wide widths.
+&lt;!-- /marginalia --&gt;
+
+&lt;!-- figure src="..." caption="..." --&gt;
+&lt;!-- /figure --&gt;</code></pre>
+  </div>
+
+  <footer style="margin-top: 4rem;">
+    <p>Tom Rynn — Scriptorium Style Guide</p>
+    <p style="font-size: 0.8em; opacity: 0.6;">Newcastle upon Tyne, MMXXVI</p>
+  </footer>
+</body>
+</html>

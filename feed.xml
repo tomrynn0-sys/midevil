@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Tom Rynn — Scriptorium</title>
+    <link>https://tomrynn.xyz/</link>
+    <description>The digital garden of Tom Rynn — notes on code, cells, cults, and cuisine. Studying Biology, Computing, and Media Studies in Newcastle upon Tyne.</description>
+    <language>en-gb</language>
+    <lastBuildDate>Mon, 12 May 2026 12:00:00 GMT</lastBuildDate>
+    <atom:link href="https://tomrynn.xyz/feed.xml" rel="self" type="application/rss+xml" />
+
+    <item>
+      <title>The Witch, the Puritan, and the Folk Horror Revival</title>
+      <link>https://tomrynn.xyz/#/essays</link>
+      <guid isPermaLink="false">essay-witch-puritan-20260428</guid>
+      <pubDate>Tue, 28 Apr 2026 12:00:00 GMT</pubDate>
+      <category>occult</category>
+      <category>film</category>
+      <category>theology</category>
+      <description><![CDATA[Robert Eggers' The Witch (2015) is not, strictly speaking, a horror film. It is a historical document that happens to terrify — a reconstruction of Puritan cosmology so precise that the devil feels inevitable.]]></description>
+    </item>
+
+    <item>
+      <title>Cellular Automata and the Ghost in the Machine</title>
+      <link>https://tomrynn.xyz/#/essays</link>
+      <guid isPermaLink="false">essay-cellular-automata-20260415</guid>
+      <pubDate>Wed, 15 Apr 2026 12:00:00 GMT</pubDate>
+      <category>computing</category>
+      <category>biology</category>
+      <description><![CDATA[John Conway's Game of Life is not a game. It is a universe with four rules and infinite complexity, a demonstration that emergence requires no architect — only conditions.]]></description>
+    </item>
+
+    <item>
+      <title>On Maps and Territories: A Note on Political Cartography</title>
+      <link>https://tomrynn.xyz/#/essays</link>
+      <guid isPermaLink="false">essay-maps-territories-20260402</guid>
+      <pubDate>Thu, 02 Apr 2026 12:00:00 GMT</pubDate>
+      <category>politics</category>
+      <category>uk</category>
+      <description><![CDATA[Borges wrote of an empire where the art of cartography attained such perfection that a map of a single province covered the entirety of a city. I think of this every time I see a parliamentary boundary review.]]></description>
+    </item>
+
+    <item>
+      <title>Notebook: Intelligence Services and Merge Conflicts</title>
+      <link>https://tomrynn.xyz/#/notebook</link>
+      <guid isPermaLink="false">notebook-20260512</guid>
+      <pubDate>Mon, 12 May 2026 12:00:00 GMT</pubDate>
+      <category>computing</category>
+      <category>politics</category>
+      <description><![CDATA[Reading about the history of British intelligence services while debugging a Python script. The parallel structures of compartmentalisation are remarkable.]]></description>
+    </item>
+
+    <item>
+      <title>Notebook: Rewatching The Witch</title>
+      <link>https://tomrynn.xyz/#/notebook</link>
+      <guid isPermaLink="false">notebook-20260510</guid>
+      <pubDate>Sun, 10 May 2026 12:00:00 GMT</pubDate>
+      <category>film</category>
+      <category>occult</category>
+      <description><![CDATA[The final shot — Thomasin ascending with the coven, laughing — remains the most theologically radical image in modern cinema.]]></description>
+    </item>
+
+    <item>
+      <title>Kitchen: Paella #4 — The Rice Question</title>
+      <link>https://tomrynn.xyz/#/kitchen</link>
+      <guid isPermaLink="false">kitchen-paella-20260508</guid>
+      <pubDate>Fri, 08 May 2026 12:00:00 GMT</pubDate>
+      <category>cooking</category>
+      <category>spanish</category>
+      <description><![CDATA[Bomba rice, not arborio. Not everything is risotto. The soccarat requires patience and flame — two things I possess in wildly uneven measure.]]></description>
+    </item>
+  </channel>
+</rss>

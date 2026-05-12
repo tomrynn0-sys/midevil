@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><style>#watch-discussion, #watch7-discussion, ytd-comments { display: none; }</style><style>ytd-live-chat-frame#chat { display: none; }</style><style> #comments { display: none !important; }</style><style>.EjQTId, .YzCcne { display: none !important; }</style><style>#ca_main, .copans_container { display: none !important; }</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="The Scriptorium of Tom Rynn — a digital garden growing notes on code, cells, cults, and cuisine.">
+  <title>Tom Rynn — Scriptorium</title>
+  <link rel="alternate" type="application/rss+xml" title="Tom Rynn — Feed" href="feed.xml">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90' font-family='UnifrakturMaguntia'%3ET%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --parchment: #f4f1ea;
+      --vellum: #faf8f3;
+      --ink: #2c241b;
+      --crimson: #8b0000;
+      --ink-blue: #1a3c5a;
+      --gold: #c9a227;
+      --forest: #2d5a27;
+      --ochre: #d4a574;
+      --parchment-border: #d4c5a9;
+      --shadow: rgba(44, 36, 27, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'EB Garamond', 'Crimson Text', Georgia, serif;
+      font-size: 18px;
+      line-height: 1.8;
+      color: var(--ink);
+      background-color: var(--parchment);
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+      position: relative;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: 'UnifrakturMaguntia', 'Pirata One', cursive;
+      color: var(--crimson);
+      font-weight: normal;
+      line-height: 1.2;
+      margin-top: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    h1 { font-size: 2.5em; }
+    h2 { font-size: 1.8em; }
+    h3 { font-size: 1.4em; }
+
+    p {
+      margin-bottom: 1.6em;
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    /* Drop Caps */
+    .drop-cap-crimson::first-letter,
+    .drop-cap-ink-blue::first-letter,
+    .drop-cap-gold::first-letter,
+    .drop-cap-forest::first-letter,
+    .drop-cap-ochre::first-letter {
+      font-family: 'UnifrakturMaguntia', cursive;
+      float: left;
+      font-size: 3.5em;
+      line-height: 0.8;
+      padding-right: 0.1em;
+      padding-top: 0.1em;
+      text-shadow: 1px 1px 0 rgba(0,0,0,0.1);
+    }
+
+    .drop-cap-crimson::first-letter { color: var(--crimson); }
+    .drop-cap-ink-blue::first-letter { color: var(--ink-blue); }
+    .drop-cap-gold::first-letter { color: var(--gold); }
+    .drop-cap-forest::first-letter { color: var(--forest); }
+    .drop-cap-ochre::first-letter { color: var(--ochre); }
+
+    /* Links */
+    a {
+      color: var(--ink-blue);
+      text-decoration: underline;
+      text-decoration-style: dotted;
+      text-underline-offset: 0.2em;
+      transition: all 0.2s ease;
+    }
+
+    a:hover {
+      color: var(--gold);
+      text-decoration-style: solid;
+    }
+
+    /* Navigation */
+    nav {
+      border-bottom: 1px solid var(--parchment-border);
+      padding-bottom: 1rem;
+      margin-bottom: 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .nav-brand {
+      font-family: 'UnifrakturMaguntia', cursive;
+      font-size: 1.6em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .nav-brand:hover { color: var(--crimson); }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--ink);
+      text-decoration: none;
+      font-variant: small-caps;
+      letter-spacing: 0.05em;
+      font-size: 0.95em;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--crimson);
+      text-decoration: underline;
+      text-decoration-style: solid;
+    }
+
+    /* Ornamental Rules */
+    hr, .ornament {
+      border: none;
+      height: 2rem;
+      margin: 2.5rem 0;
+      position: relative;
+      text-align: center;
+      overflow: visible;
+    }
+
+    .ornament::before {
+      content: "❧";
+      font-size: 1.2em;
+      color: var(--parchment-border);
+    }
+
+    .ornament-computing::before { content: "⚕"; color: var(--ink-blue); }
+    .ornament-occult::before { content: "☙"; color: var(--crimson); }
+    .ornament-politics::before { content: "⚖"; color: var(--forest); }
+    .ornament-film::before { content: "✦"; color: var(--gold); }
+    .ornament-cooking::before { content: "❦"; color: var(--ochre); }
+
+    /* Tag Pills */
+    .tag {
+      display: inline-block;
+      padding: 0.15em 0.6em;
+      font-size: 0.85em;
+      font-variant: small-caps;
+      letter-spacing: 0.03em;
+      background: var(--vellum);
+      border: 1px solid var(--parchment-border);
+      color: var(--ink);
+      text-decoration: none;
+      margin-right: 0.5em;
+      margin-bottom: 0.5em;
+      transition: all 0.2s ease;
+    }
+
+    .tag:hover {
+      background: var(--ink);
+      color: var(--parchment);
+      border-color: var(--ink);
+    }
+
+    .tag-crimson { color: var(--crimson); border-color: var(--crimson); }
+    .tag-ink-blue { color: var(--ink-blue); border-color: var(--ink-blue); }
+    .tag-gold { color: #9a7b1a; border-color: var(--gold); }
+    .tag-forest { color: var(--forest); border-color: var(--forest); }
+    .tag-ochre { color: #b08050; border-color: var(--ochre); }
+
+    .tag-crimson:hover { background: var(--crimson); color: var(--parchment); }
+    .tag-ink-blue:hover { background: var(--ink-blue); color: var(--parchment); }
+    .tag-gold:hover { background: var(--gold); color: var(--ink); }
+    .tag-forest:hover { background: var(--forest); color: var(--parchment); }
+    .tag-ochre:hover { background: var(--ochre); color: var(--ink); }
+
+    /* Code Blocks */
+    pre, code {
+      font-family: 'Courier Prime', 'Courier New', Courier, monospace;
+      font-size: 0.9em;
+    }
+
+    pre {
+      background: #eae5d9;
+      padding: 1.2em;
+      overflow-x: auto;
+      border-left: 3px solid var(--ink-blue);
+      margin-bottom: 1.6em;
+      line-height: 1.5;
+    }
+
+    code {
+      background: #eae5d9;
+      padding: 0.1em 0.3em;
+    }
+
+    /* Blockquotes */
+    blockquote {
+      border-left: 3px solid var(--crimson);
+      padding-left: 1.2em;
+      margin-left: 0;
+      margin-bottom: 1.6em;
+      font-style: italic;
+      color: var(--ink);
+    }
+
+    /* Images */
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 1.5rem auto;
+      filter: sepia(15%) contrast(95%);
+    }
+
+    figure {
+      margin: 2rem 0;
+    }
+
+    figcaption {
+      font-size: 0.85em;
+      font-style: italic;
+      text-align: center;
+      color: var(--ink);
+      opacity: 0.8;
+      margin-top: 0.5rem;
+    }
+
+    /* Marginalia */
+    .has-marginalia {
+      position: relative;
+    }
+
+    .marginalia {
+      display: block;
+      font-size: 0.85em;
+      line-height: 1.5;
+      color: var(--ink);
+      opacity: 0.7;
+      margin-top: 0.5rem;
+      padding-top: 0.5rem;
+      border-top: 1px solid var(--parchment-border);
+    }
+
+    @media (min-width: 1100px) {
+      body {
+        margin-left: auto;
+        margin-right: auto;
+        position: relative;
+      }
+
+      .marginalia {
+        position: absolute;
+        right: -240px;
+        top: 0;
+        width: 200px;
+        margin-top: 0;
+        padding-top: 0.5rem;
+        font-size: 0.8em;
+      }
+    }
+
+    sup {
+      font-size: 0.75em;
+      vertical-align: super;
+      line-height: 0;
+    }
+
+    /* Page Sections */
+    .page-section {
+      display: none;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .page-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Entries */
+    .entry {
+      margin-bottom: 3rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--parchment-border);
+    }
+
+    .entry:last-child {
+      border-bottom: none;
+    }
+
+    .entry-meta {
+      font-size: 0.85em;
+      font-variant: small-caps;
+      color: var(--ink);
+      opacity: 0.7;
+      margin-bottom: 0.5rem;
+    }
+
+    .essay {
+      margin-bottom: 4rem;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 5rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--parchment-border);
+      font-size: 0.85em;
+      text-align: center;
+      opacity: 0.8;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--crimson);
+    }
+
+    .kitchen-link {
+      font-size: 1.2em;
+      text-decoration: none;
+      opacity: 0.5;
+      transition: opacity 0.2s;
+    }
+
+    .kitchen-link:hover {
+      opacity: 1;
+      color: var(--ochre);
+    }
+
+    /* Lists */
+    ul, ol {
+      margin-bottom: 1.6em;
+      padding-left: 1.5em;
+    }
+
+    li {
+      margin-bottom: 0.5em;
+    }
+
+    /* Mobile */
+    @media (max-width: 600px) {
+      body {
+        font-size: 16px;
+        padding: 1rem 1rem 3rem;
+      }
+
+      h1 { font-size: 2em; }
+      h2 { font-size: 1.5em; }
+      h3 { font-size: 1.2em; }
+
+      nav {
+        flex-direction: column;
+        align-items: center;
+        gap: 0.8rem;
+      }
+
+      .nav-links {
+        gap: 1rem;
+        justify-content: center;
+      }
+    }
+
+    /* Print */
+    @media print {
+      nav, footer, .kitchen-link { display: none; }
+      .page-section { display: block !important; }
+      body { max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <nav role="navigation" aria-label="Main">
+    <a href="#/" class="nav-brand">Tom Rynn</a>
+    <ul class="nav-links">
+      <li><a href="#/notebook">Notebook</a></li>
+      <li><a href="#/essays">Essays</a></li>
+      <li><a href="#/now">Now</a></li>
+      <li><a href="#/colophon">Colophon</a></li>
+    </ul>
+  </nav>
+
+  <main id="app">
+    <!-- GARDEN GATE -->
+    <section id="garden-gate" class="page-section active">
+      <h1>The Scriptorium of Tom Rynn</h1>
+
+      <p class="drop-cap-ink-blue">Hail, traveler. I'm Tom — developer, researcher, and apprentice alchemist currently studying Biology, Computing, and Media Studies in Newcastle upon Tyne. This garden grows notes on everything from cellular automata to cult history, from Westminster to Westminster Abbey, from <em>The Wire</em> to wireframes. I also cook. Badly, then better, then with fish sauce. Make yourself comfortable.</p>
+
+      <div class="ornament ornament-occult"></div>
+
+      <h2>Latest from the Notebook</h2>
+
+      <article class="entry">
+        <div class="entry-meta">12 May 2026 — <a href="#/notebook" class="tag tag-ink-blue">computing</a> <a href="#/notebook" class="tag tag-forest">politics</a></div>
+        <p class="drop-cap-ink-blue">Reading about the history of British intelligence services while debugging a Python script. The parallel structures of compartmentalisation are remarkable — need-to-know basis applied both to state secrets and to modular code. Kim Philby would have made a terrible software engineer. Too many merge conflicts.</p>
+      </article>
+
+      <article class="entry">
+        <div class="entry-meta">10 May 2026 — <a href="#/notebook" class="tag tag-gold">film</a> <a href="#/notebook" class="tag tag-crimson">occult</a></div>
+        <p class="drop-cap-crimson">Rewatching <em>The Witch</em>. The final shot — Thomasin ascending with the coven, laughing — remains the most theologically radical image in modern cinema. After ninety minutes of Calvinist dread, Satanism looks like liberation. This is the film's heresy, and its truth.</p>
+      </article>
+
+      <article class="entry">
+        <div class="entry-meta">7 May 2026 — <a href="#/notebook" class="tag tag-ochre">cooking</a></div>
+        <p class="drop-cap-ochre">Failed paella #4. Note to self: bomba rice, not arborio. Not everything is risotto. The <em>soccarat</em> requires patience and flame — two things I possess in wildly uneven measure.</p>
+      </article>
+
+      <div class="ornament ornament-film"></div>
+
+      <h2>Recently Cultivated</h2>
+
+      <article class="essay">
+        <h3><a href="#/essays">The Witch, the Puritan, and the Folk Horror Revival</a></h3>
+        <div class="entry-meta">28 April 2026 — <span class="tag tag-crimson">occult</span> <span class="tag tag-gold">film</span> <span class="tag tag-crimson">theology</span></div>
+        <p>Robert Eggers' <em>The Witch</em> (2015) is not, strictly speaking, a horror film. It is a historical document that happens to terrify — a reconstruction of Puritan cosmology so precise that the devil feels inevitable...</p>
+      </article>
+
+      <article class="essay">
+        <h3><a href="#/essays">Cellular Automata and the Ghost in the Machine</a></h3>
+        <div class="entry-meta">15 April 2026 — <span class="tag tag-ink-blue">computing</span> <span class="tag tag-ink-blue">biology</span></div>
+        <p>John Conway's Game of Life is not a game. It is a universe with four rules and infinite complexity, a demonstration that emergence requires no architect — only conditions...</p>
+      </article>
+    </section>
+
+    <!-- NOTEBOOK -->
+    <section id="notebook" class="page-section">
+      <h1>The Notebook</h1>
+      <p class="drop-cap-ink-blue">Fleeting thoughts, links, half-formed ideas. The laboratory bench where concepts are left to crystallise. Tagged by subject, arranged by time's arrow. Nothing here is finished; everything is fermenting.</p>
+
+      <div class="ornament ornament-computing"></div>
+
+      <article class="entry">
+        <div class="entry-meta">12 May 2026 — <span class="tag tag-ink-blue">computing</span> <span class="tag tag-forest">politics</span></div>
+        <p class="drop-cap-ink-blue">Reading about the history of British intelligence services while debugging a Python script. The parallel structures of compartmentalisation are remarkable — need-to-know basis applied both to state secrets and to modular code. Kim Philby would have made a terrible software engineer. Too many merge conflicts.</p>
+      </article>
+
+      <article class="entry">
+        <div class="entry-meta">10 May 2026 — <span class="tag tag-gold">film</span> <span class="tag tag-crimson">occult</span></div>
+        <p class="drop-cap-crimson">Rewatching <em>The Witch</em>. The final shot — Thomasin ascending with the coven, laughing — remains the most theologically radical image in modern cinema. After ninety minutes of Calvinist dread, Satanism looks like liberation. This is the film's heresy, and its truth.</p>
+      </article>
+
+      <article class="entry">
+        <div class="entry-meta">7 May 2026 — <span class="tag tag-ochre">cooking</span></div>
+        <p class="drop-cap-ochre">Failed paella #4. Note to self: bomba rice, not arborio. Not everything is risotto. The <em>soccarat</em> requires patience and flame — two things I possess in wildly uneven measure.</p>
+      </article>
+
+      <article class="entry">
+        <div class="entry-meta">4 May 2026 — <span class="tag tag-ink-blue">biology</span> <span class="tag tag-ink-blue">computing</span></div>
+        <p class="drop-cap-ink-blue">Running Conway's Life simulations during revision breaks. The glider — that five-cell constellation that crawls diagonally forever — is a self-replicating pattern, a species that has solved mortality through geometry. From simple rules, enthusiasts have constructed Turing-complete systems. Matter computing about itself.</p>
+      </article>
+
+      <article class="entry">
+        <div class="entry-meta">1 May 2026 — <span class="tag tag-forest">politics</span></div>
+        <p class="drop-cap-forest">Parliamentary boundary reviews make me think of Borges' map that covered the empire entirely. We are still drawing maps, still confusing the representation for the reality, still believing that redistricting solves the problem of representation rather than merely reconfiguring it.</p>
+      </article>
+
+      <article class="entry">
+        <div class="entry-meta">28 April 2026 — <span class="tag tag-gold">tv</span> <span class="tag tag-ink-blue">computing</span></div>
+        <p class="drop-cap-gold"><em>Severance</em> season 2 is essentially a gothic workplace romance about consciousness partitioning. The Lumon building is a camera obscura: dark chamber, inverted image, the outside world projected small and backwards onto the minds within. Kier Eagan as corporate demiurge. I am obsessed.</p>
+      </article>
+
+      <article class="entry">
+        <div class="entry-meta">25 April 2026 — <span class="tag tag-crimson">theology</span> <span class="tag tag-forest">politics</span></div>
+        <p class="drop-cap-crimson">Westminster and Westminster Abbey: one builds power, the other consecrates it. The short walk between them is the Via Dolorosa of British governance, except the stations are lobbying firms and the crucifixion is televised at Prime Minister's Questions.</p>
+      </article>
+
+      <article class="entry">
+        <div class="entry-meta">20 April 2026 — <span class="tag tag-ochre">bourdain</span> <span class="tag tag-ochre">vietnamese</span></div>
+        <p class="drop-cap-ochre">Re-reading <em>A Cook's Tour</em>. Bourdain's gift was not culinary expertise but narrative courage — the willingness to be wrong, to be lost, to eat something that might kill you and write about the fear rather than the bravado. Every Vietnamese soup is better with lime. This is not opinion. This is geometry.</p>
+      </article>
+    </section>
+
+    <!-- ESSAYS -->
+    <section id="essays" class="page-section">
+      <h1>Essays</h1>
+      <p class="drop-cap-crimson">Longer cultivated pieces — deep dives that have been pruned, trained, and allowed to grow woody. These are not opinions; they are investigations. Some run to occult history, others to film analysis, others to the strange borderlands where biology meets computation.</p>
+
+      <div class="ornament ornament-occult"></div>
+
+      <article class="essay">
+        <h2>The Witch, the Puritan, and the Folk Horror Revival</h2>
+        <div class="entry-meta">28 April 2026 — <span class="tag tag-crimson">occult</span> <span class="tag tag-gold">film</span> <span class="tag tag-crimson">theology</span></div>
+
+        <figure>
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/72_Goeta_sigils.png/800px-72_Goeta_sigils.png" alt="Seals from the Lemegeton, 17th century" loading="lazy">
+          <figcaption>Seals from the <em>Lemegeton</em> (Clavicula Salomonis), 17th century. Public domain via Wikimedia Commons.</figcaption>
+        </figure>
+
+        <div class="has-marginalia">
+          <p class="drop-cap-crimson">Robert Eggers' <em>The Witch</em> (2015) is not, strictly speaking, a horror film. It is a historical document that happens to terrify — a reconstruction of Puritan cosmology so precise that the devil feels inevitable. To watch it is to inhabit a world where God's silence is not absence but accusation, where the wilderness beyond the plantation is literally Satan's kingdom.<sup>1</sup></p>
+          <aside class="marginalia">1. See also: Stuart Clark, <em>Thinking with Demons</em> (1997), the definitive study of early modern demonology as a system of thought rather than mere superstition.</aside>
+        </div>
+
+        <p>The film's genius lies in its linguistic archaeology. Eggers and his team reconstructed 17th-century English from court records, sermons, and Cotton Mather's spectral testimony. When Thomasin speaks of her "delight" in the devil, she uses the word in its archaic sense: not pleasure, but willing submission. The theology is impeccable. The Puritans believed in a closed universe where every event was either divine ordinance or demonic interference. There was no room for randomness, no concept of accident. A stillborn calf, a failed crop, a child's disappearance — all required supernatural explanation.</p>
+
+        <p>This is where folk horror diverges from supernatural horror. The ghost in a haunted house story is an intrusion — the violation of domestic space by the unquiet dead. But in folk horror, the terror is <em>systemic</em>. The land itself is complicit. The community is the monster. <em>The Witch</em> understands this perfectly: the family destroys itself not because Black Phillip corrupts them, but because their theology demands scapegoats. The witch is both real and metaphor — she exists in the woods, yes, but she also exists in the patriarchal imagination that requires female transgression to justify its own violence.</p>
+
+        <p>I keep returning to the final shot: Thomasin, naked and bloodied, ascending into the trees with the coven, laughing. It is the only moment of genuine joy in the film. The horror is not that she joins the devil; the horror is that the devil offers better terms than God. After ninety minutes of Calvinist dread, Satanism looks like liberation. This is the film's heresy, and its truth.</p>
+      </article>
+
+      <div class="ornament ornament-computing"></div>
+
+      <article class="essay">
+        <h2>Cellular Automata and the Ghost in the Machine</h2>
+        <div class="entry-meta">15 April 2026 — <span class="tag tag-ink-blue">computing</span> <span class="tag tag-ink-blue">biology</span></div>
+
+        <figure>
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Vesalius_muscles_front.jpg/800px-Vesalius_muscles_front.jpg" alt="Vesalius, De humani corporis fabrica, 1543" loading="lazy">
+          <figcaption>Andreas Vesalius, <em>De humani corporis fabrica</em>, 1543. Public domain via Wikimedia Commons.</figcaption>
+        </figure>
+
+        <p class="drop-cap-ink-blue">John Conway's Game of Life is not a game. It is a universe with four rules and infinite complexity, a demonstration that emergence requires no architect — only conditions. I have been running simulations in Python during biology revision, and the parallels between cellular automata and actual cellular behaviour are more than metaphorical.</p>
+
+        <p>Consider: a cell in Conway's grid lives, dies, or reproduces based solely on its neighbours. Too few neighbours, it dies of isolation. Too many, it dies of overcrowding. Exactly the right number, it persists, or a new cell is born. This is not merely analogous to population ecology; it <em>is</em> population ecology abstracted to its mathematical skeleton. The glider — that five-cell constellation that crawls diagonally across the grid forever — is a self-replicating pattern, a species that has solved mortality through geometry.</p>
+
+        <div class="has-marginalia">
+          <p>Biologists speak of morphogen gradients, of reaction-diffusion systems that pattern embryos from initially homogeneous tissue. Alan Turing proposed this in 1952, long before the molecular mechanisms were known.<sup>2</sup> The mathematics of activator-inhibitor systems produces the spots on a leopard, the stripes on a zebrafish, the ridges on a palate. It is Conway's Life made flesh, made protein, made DNA.</p>
+          <aside class="marginalia">2. Turing, A. M. "The Chemical Basis of Morphogenesis." <em>Philosophical Transactions of the Royal Society B</em>, 1952.</aside>
+        </div>
+
+        <p>What haunts me is the question of purpose. The glider does not know it moves. The blinker does not know it oscillates. And yet, arranged in sufficient complexity, these ignorant patterns produce computers, calculators, self-replicating machines. From the simple rules of Life, enthusiasts have constructed Turing-complete systems. Matter computing about itself, using itself as substrate. If this is not a definition of biology, I do not know what is.</p>
+
+        <pre><code>def conway_step(grid):
+    rows, cols = len(grid), len(grid[0])
+    new_grid = [[0 for _ in range(cols)] for _ in range(rows)]
+    for i in range(rows):
+        for j in range(cols):
+            neighbours = sum(grid[x][y] 
+                for x in range(i-1, i+2) 
+                for y in range(j-1, j+2) 
+                if 0 &lt;= x &lt; rows and 0 &lt;= y &lt; cols) - grid[i][j]
+            if grid[i][j] == 1 and neighbours in (2, 3):
+                new_grid[i][j] = 1
+            elif grid[i][j] == 0 and neighbours == 3:
+                new_grid[i][j] = 1
+    return new_grid</code></pre>
+
+        <p>The code above is not merely an algorithm. It is an ecosystem, a parliament of cells voting on their own existence. Each cell knows nothing; the grid knows everything. This is the ghost in the machine — not consciousness, but <em>organisation</em>, the irreducible property of parts arranged just so.</p>
+      </article>
+
+      <div class="ornament ornament-politics"></div>
+
+      <article class="essay">
+        <h2>On Maps and Territories: A Note on Political Cartography</h2>
+        <div class="entry-meta">2 April 2026 — <span class="tag tag-forest">politics</span> <span class="tag tag-forest">uk</span></div>
+
+        <figure>
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Nuremberg_chronicles_-_CONSTANTINOPEL.png/1024px-Nuremberg_chronicles_-_CONSTANTINOPEL.png" alt="Constantinople, Nuremberg Chronicle, 1493" loading="lazy">
+          <figcaption>Constantinople, from the <em>Nuremberg Chronicle</em> (1493). Public domain via Wikimedia Commons.</figcaption>
+        </figure>
+
+        <p class="drop-cap-forest">Borges wrote of an empire where the art of cartography attained such perfection that a map of a single province covered the entirety of a city, and the map of the empire covered the entirety of the empire. I think of this every time I see a parliamentary boundary review. We are still drawing maps, still confusing the representation for the reality, still believing that redistricting solves the problem of representation rather than merely reconfiguring it.</p>
+
+        <p>The <em>Nuremberg Chronicle</em> (1493) contains woodcuts of cities that the artists had never seen. Nuremberg itself is rendered with affectionate detail; Constantinople is a generic walled city with some domes. The map precedes the territory, or rather, the map <em>creates</em> the territory in the mind of the viewer. This is the function of political discourse today: not to describe reality but to establish it. Westminster draws boundaries, and the boundaries draw Westminster.</p>
+
+        <div class="has-marginalia">
+          <p>I am seventeen and cannot vote, which perhaps grants me a peculiar clarity. I watch the maps being redrawn and wonder: who benefits from this particular geometry?<sup>3</sup> Every gerrymander is an act of cartographic theology, a belief that the right arrangement of lines will produce the right arrangement of power. But the lines are not neutral. The algorithm is not neutral. The constituency is a fiction that elects other fictions, and we call this democracy.</p>
+          <aside class="marginalia">3. The Boundary Commission for England reviews constituency boundaries every eight years, using the electoral quota system. The mathematics is objective; the politics of where lines fall is anything but.</aside>
+        </div>
+
+        <p>The Nuremberg woodcut of Constantinople is not wrong. It is <em>interested</em>. Every map is interested. Every dataset is interested. The question is not whether bias exists — bias is the substrate — but whose bias is invisible, and whose is marked as deviance. I am learning to read maps not as geography but as argument, not as description but as prescription. The boundary line is never just a line. It is a thesis about who belongs.</p>
+      </article>
+    </section>
+
+    <!-- NOW -->
+    <section id="now" class="page-section">
+      <h1>Now</h1>
+      <p class="drop-cap-gold">Currently: Preparing for A-Level mocks. Obsessed with: the history of British intelligence services, <em>Severance</em> season 2, and why every Vietnamese soup is better with a squeeze of lime. Reading: <em>A Cook's Tour</em> (Bourdain). Location: Newcastle upon Tyne, where the wind writes its own marginalia.</p>
+
+      <div class="ornament ornament-film"></div>
+
+      <h2>Studying</h2>
+      <p>Biology mock preparation — currently revising cell signalling and immunology. The complement cascade is either elegant warfare or a very small civil war, depending on your perspective. Computing revision involves more Python than I expected and less Boolean algebra than I hoped. Media Studies: currently analysing the opening sequence of <em>The Wire</em> season 1 as a visual essay on institutional decay.</p>
+
+      <h2>Watching</h2>
+      <p><em>Severance</em> (season 2), <em>The Thick of It</em> (again, always), and considering a rewatch of <em>The Wire</em>. Also: every Bourdain episode I can find, particularly the Vietnam and Spain episodes. The <em>Lyon</em> episode of <em>Parts Unknown</em> is perfect — a masterclass in how to let a place speak rather than speaking over it.</p>
+
+      <h2>Reading</h2>
+      <ul>
+        <li><em>A Cook's Tour</em> — Anthony Bourdain (re-read)</li>
+        <li><em>The Devil's Doctor</em> — Philip Ball (Paracelsus biography)</li>
+        <li>Scattered papers on cellular automata and morphogenesis</li>
+        <li><em>The Nuremberg Chronicle</em> (selected folios, for Media Studies visual culture module)</li>
+      </ul>
+
+      <h2>Cooking</h2>
+      <p>Failed paella #4. Note to self: bomba rice, not arborio. Not everything is risotto. Attempted bún chả. Failed on the char. Notes for next time. Currently planning a proper <em>tortilla española</em> with good olive oil and patience. The onions must caramelise slowly; this cannot be rushed. Neither can A-Level revision, though I keep trying.</p>
+
+      <h2>Obsessing Over</h2>
+      <p>The history of British intelligence services (particularly the Cambridge Five and the bureaucratic aesthetics of MI5), the theological implications of folk horror cinema, and whether it is possible to build a functioning camera obscura in a Newcastle student flat without losing the deposit.</p>
+    </section>
+
+    <!-- KITCHEN -->
+    <section id="kitchen" class="page-section">
+      <h1>The Kitchen</h1>
+      <p class="drop-cap-ochre">Not a recipe blog. More like Bourdain's field notes — "Attempted bún chả. Failed on the char. Notes for next time." Spanish and Vietnamese cuisine as primary territories. Anthony Bourdain as patron saint — a traveller who understood that food is never just sustenance; it is biography, geography, politics, memory.</p>
+
+      <figure>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Forme_of_Cury-MS_7-18v.jpg/800px-Forme_of_Cury-MS_7-18v.jpg" alt="Forme of Cury manuscript, c. 1390" loading="lazy">
+        <figcaption><em>Forme of Cury</em> — the oldest English cookery book, c. 1390. Public domain via Wikimedia Commons.</figcaption>
+      </figure>
+
+      <div class="ornament ornament-cooking"></div>
+
+      <article class="entry">
+        <div class="entry-meta">8 May 2026 — <span class="tag tag-ochre">field-notes-from-the-kitchen</span> <span class="tag tag-ochre">spanish</span></div>
+        <h2>Paella #4: The Rice Question</h2>
+        <p class="drop-cap-ochre">Bomba rice, not arborio. Not everything is risotto. The <em>soccarat</em> requires patience and flame — two things I possess in wildly uneven measure. Used chorizo from the Grainger Market. Good fat content, perhaps too much smoke. Next time: less stirring, more faith. The pan matters. I used a skillet; I need a proper paella pan, wide and shallow, to maximise the rice's contact with the heat.</p>
+        <p>Key lesson: the stock must be hot when it hits the rice. Cold stock shocks the grains into releasing starch too quickly, and you end up with something closer to a pilaf than a paella. Also: saffron is non-negotiable. The turmeric substitute I tried in attempt #2 was a crime against Valencia.</p>
+      </article>
+
+      <article class="entry">
+        <div class="entry-meta">3 May 2026 — <span class="tag tag-ochre">vietnamese</span> <span class="tag tag-ochre">bourdain</span></div>
+        <h2>Bún Chả: Notes on Char</h2>
+        <p class="drop-cap-ochre">The pork belly needs more caramelisation. My grill pan is insufficient — the char should come from open flame, from the streets of Hanoi, from the particular alchemy of smoke and sugar. Marinade was sound: fish sauce, sugar, shallots, garlic. The ratio is 3:1 fish sauce to sugar, not the other way around. Lesson learned.</p>
+        <p>Bourdain ate bún chả with Obama in Hanoi and looked happier than I have ever looked in my life. The photograph is famous, but what strikes me is not the diplomacy but the <em>ease</em> — two men on plastic stools, eating something that required no translation. This is the goal: not to cook impressively, but to cook <em>honestly</em>, which is harder.</p>
+      </article>
+
+      <article class="entry">
+        <div class="entry-meta">18 April 2026 — <span class="tag tag-ochre">spanish</span> <span class="tag tag-ochre">bourdain</span></div>
+        <h2>Tortilla Española: On Patience</h2>
+        <p class="drop-cap-ochre">The onions must caramelise slowly. This cannot be rushed. Four potatoes, two onions, five eggs, good olive oil. The potatoes should be sliced thin and cooked in oil until they are soft but not coloured. The onions should melt. The eggs should be barely set in the centre when you flip the tortilla onto a plate.</p>
+        <p>I have flipped three tortillas onto the floor. The fourth landed mostly in the pan. The fifth was edible. The sixth was good. This is the mathematics of cooking: failure compounding until it produces competence. Bourdain would say this is the only way to learn anything worth knowing.</p>
+      </article>
+
+      <article class="entry">
+        <div class="entry-meta">5 April 2026 — <span class="tag tag-ochre">vietnamese</span></div>
+        <h2>Phở Bò: The Broth as Archive</h2>
+        <p class="drop-cap-ochre">A proper phở broth takes twelve hours. This is not inconvenient; this is the point. The bones — beef knuckle, oxtail, charred onion and ginger — must surrender everything they have. Star anise, cinnamon, cloves, fennel, coriander seed. The result should be clear, deeply brown, fragrant with things that have given themselves up entirely.</p>
+        <p>I made a four-hour broth and it was thin, impatient, like my revision notes. The second attempt ran overnight. I woke to a kitchen that smelled like Hanoi in winter. The broth was correct. The noodles were overdone. Progress, not perfection.</p>
+      </article>
+    </section>
+
+    <!-- COLOPHON -->
+    <section id="colophon" class="page-section">
+      <h1>Colophon</h1>
+      <p class="drop-cap-ink-blue">How the garden grows. Built with plain HTML, CSS, and JavaScript — no frameworks, no build steps, no dependencies except the fonts. The stack is deliberately minimal: if a medieval scribe didn't need <code>npm</code>, neither do I. This site is a prototype; the production garden is planned for Astro with self-hosted fonts and static generation.</p>
+
+      <div class="ornament ornament-computing"></div>
+
+      <h2>Typography</h2>
+      <p>Body text set in <a href="https://fonts.google.com/specimen/EB+Garamond">EB Garamond</a>, designed by Georg Duffner and Octavio Pardo. Display and drop caps set in <a href="https://fonts.google.com/specimen/UnifrakturMaguntia">UnifrakturMaguntia</a>, a blackletter face based on 15th-century manuscript forms. Both are served via Google Fonts with <code>font-display: swap</code>. In the production build, these will be self-hosted for privacy.</p>
+
+      <h2>Images</h2>
+      <p>All images sourced from <a href="https://commons.wikimedia.org/">Wikimedia Commons</a>, the <a href="https://www.bl.uk/">British Library</a>, and the <a href="https://www.wellcomecollection.org/">Wellcome Collection</a>. All works are in the public domain, being faithful reproductions of two-dimensional artworks created before 1600 or early modern scientific illustrations.</p>
+
+      <figure>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Nuremberg_chronicles_-_Nuremberga.png/800px-Nuremberg_chronicles_-_Nuremberga.png" alt="Nuremberg, Nuremberg Chronicle, 1493" loading="lazy">
+        <figcaption>Nuremberg, from the <em>Nuremberg Chronicle</em> (1493). Public domain via Wikimedia Commons.</figcaption>
+      </figure>
+
+      <h2>Principles</h2>
+      <ul>
+        <li>No analytics. No cookies. No tracking. Gardens are for wandering, not for surveillance.</li>
+        <li>No dark mode. Parchment does not have a dark mode.</li>
+        <li>No modern UI abstractions: no cards, no glassmorphism, no gradients, no rounded buttons, no emoji.</li>
+        <li>Accessibility: WCAG 2.1 AA targeted. Drop caps are decorative first-letter styling. Sufficient contrast maintained on all topic colours.</li>
+        <li>No search bar — gardens are for wandering, not querying.</li>
+        <li>No comments, no social embeds, no share buttons.</li>
+      </ul>
+
+      <h2>Content</h2>
+      <p>All text by Tom Rynn, Newcastle upon Tyne. The voice is my own: erudite but self-aware, academic but never dry, pretentious and immediately undercut. If you have read too much Borges and watched too much Bourdain, you will recognise the symptoms.</p>
+
+      <div class="ornament ornament-occult"></div>
+
+      <p style="text-align: center; margin-top: 3rem; opacity: 0.7; font-variant: small-caps; letter-spacing: 0.1em;">Tom Rynn, Newcastle upon Tyne, MMXXVI</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-links">
+      <a href="#/notebook">Notebook</a>
+      <a href="#/essays">Essays</a>
+      <a href="#/now">Now</a>
+      <a href="#/colophon">Colophon</a>
+      <a href="feed.xml">RSS</a>
+      <a href="style-guide.html">Style Guide</a>
+    </div>
+    <p>
+      <a href="#/kitchen" class="kitchen-link" title="The Kitchen" aria-label="The Kitchen">🜂</a>
+    </p>
+    <p style="margin-top: 1rem; font-size: 0.8em; opacity: 0.6;">No tracking. No cookies. The wind writes its own marginalia.</p>
+  </footer>
+
+  <script>
+    (function() {
+      const routes = {
+        '/': 'garden-gate',
+        '/notebook': 'notebook',
+        '/essays': 'essays',
+        '/now': 'now',
+        '/kitchen': 'kitchen',
+        '/colophon': 'colophon'
+      };
+
+      function router() {
+        const hash = window.location.hash.slice(1) || '/';
+        const sectionId = routes[hash] || 'garden-gate';
+
+        document.querySelectorAll('.page-section').forEach(section => {
+          section.classList.remove('active');
+        });
+
+        const activeSection = document.getElementById(sectionId);
+        if (activeSection) {
+          activeSection.classList.add('active');
+          window.scrollTo(0, 0);
+          document.title = activeSection.querySelector('h1') 
+            ? activeSection.querySelector('h1').textContent + ' — Tom Rynn' 
+            : 'Tom Rynn — Scriptorium';
+        }
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+          link.classList.remove('active');
+          const linkHash = link.getAttribute('href');
+          if (linkHash === '#' + hash || (hash === '/' && linkHash === '#/')) {
+            link.classList.add('active');
+          }
+        });
+      }
+
+      window.addEventListener('hashchange', router);
+      window.addEventListener('load', router);
+
+      // Handle links with same-hash clicks
+      document.querySelectorAll('a[href^="#/"]').forEach(link => {
+        link.addEventListener('click', function(e) {
+          const href = this.getAttribute('href');
+          if (window.location.hash === href) {
+            e.preventDefault();
+            router();
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
